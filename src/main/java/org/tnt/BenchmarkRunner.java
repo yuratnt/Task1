@@ -27,6 +27,6 @@ public class BenchmarkRunner {
     @Fork(value = 2, warmups = 1)
     @Threads(4)
     public String test() {
-        return testString.replace("\"", "'").replaceAll("\n", "").replace("[]", "{}");
+        return testString.replaceAll("\"", "'").replaceAll("\n", "").replace("[]", "{}");
     }
 }
