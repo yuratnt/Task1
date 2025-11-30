@@ -27,6 +27,28 @@ public class BenchmarkRunner {
     @Fork(value = 2, warmups = 1)
     @Threads(4)
     public String test() {
-        return testString.replaceAll("\"", "'").replaceAll("\n", "").replace("[]", "{}");
+        testString = testString.replace("[]", "{}");
+        testString = replace(testString);
+        System.out.println(testString);
+
+        if (resultString.equals(testString)) {
+            return testString;
+        }
+        return null;
+    }
+
+    private static String replace(String input) {
+        StringBuilder sb = new StringBuilder(input.length());
+        char[] chars = input.toCharArray();
+
+        for (char c : chars) {
+            if (c == '"') {
+                sb.append('\'');
+            } else if (c != '\n') {
+                sb.append(c);
+            }
+        }
+
+        return sb.toString().replace("[]", "{}");
     }
 }
